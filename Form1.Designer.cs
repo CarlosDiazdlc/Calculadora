@@ -30,7 +30,7 @@
         {
             tableLayoutPanel1 = new TableLayoutPanel();
             btnClear = new Button();
-            btnDelete = new Button();
+            btnBorrar = new Button();
             btnPotencia = new Button();
             btnRaiz = new Button();
             btn1 = new Button();
@@ -50,7 +50,7 @@
             btnSuma = new Button();
             btn0 = new Button();
             panel1 = new Panel();
-            txtResultado = new TextBox();
+            txtPantalla = new TextBox();
             tableLayoutPanel1.SuspendLayout();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -64,7 +64,7 @@
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             tableLayoutPanel1.Controls.Add(btnClear, 0, 0);
-            tableLayoutPanel1.Controls.Add(btnDelete, 1, 0);
+            tableLayoutPanel1.Controls.Add(btnBorrar, 1, 0);
             tableLayoutPanel1.Controls.Add(btnPotencia, 2, 0);
             tableLayoutPanel1.Controls.Add(btnRaiz, 3, 0);
             tableLayoutPanel1.Controls.Add(btn1, 0, 1);
@@ -93,6 +93,7 @@
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
             tableLayoutPanel1.Size = new Size(370, 271);
             tableLayoutPanel1.TabIndex = 1;
+            tableLayoutPanel1.Click += tableLayoutPanel1_Click;
             // 
             // btnClear
             // 
@@ -104,15 +105,15 @@
             btnClear.Text = "C";
             btnClear.UseVisualStyleBackColor = true;
             // 
-            // btnDelete
+            // btnBorrar
             // 
-            btnDelete.Dock = DockStyle.Fill;
-            btnDelete.Location = new Point(95, 3);
-            btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(86, 48);
-            btnDelete.TabIndex = 1;
-            btnDelete.Text = "DE";
-            btnDelete.UseVisualStyleBackColor = true;
+            btnBorrar.Dock = DockStyle.Fill;
+            btnBorrar.Location = new Point(95, 3);
+            btnBorrar.Name = "btnBorrar";
+            btnBorrar.Size = new Size(86, 48);
+            btnBorrar.TabIndex = 1;
+            btnBorrar.Text = "DE";
+            btnBorrar.UseVisualStyleBackColor = true;
             // 
             // btnPotencia
             // 
@@ -123,7 +124,7 @@
             btnPotencia.TabIndex = 2;
             btnPotencia.Text = "^";
             btnPotencia.UseVisualStyleBackColor = true;
-            btnPotencia.Click += btnPorcentaje_Click;
+            btnPotencia.Click += btnOperadores_Click;
             // 
             // btnRaiz
             // 
@@ -134,6 +135,7 @@
             btnRaiz.TabIndex = 3;
             btnRaiz.Text = "√";
             btnRaiz.UseVisualStyleBackColor = true;
+            btnRaiz.Click += btnRaiz_Click;
             // 
             // btn1
             // 
@@ -144,6 +146,7 @@
             btn1.TabIndex = 4;
             btn1.Text = "1";
             btn1.UseVisualStyleBackColor = true;
+            btn1.Click += BotonNumero_Click;
             // 
             // btn2
             // 
@@ -154,6 +157,7 @@
             btn2.TabIndex = 5;
             btn2.Text = "2";
             btn2.UseVisualStyleBackColor = true;
+            btn2.Click += BotonNumero_Click;
             // 
             // btn3
             // 
@@ -164,6 +168,7 @@
             btn3.TabIndex = 6;
             btn3.Text = "3";
             btn3.UseVisualStyleBackColor = true;
+            btn3.Click += BotonNumero_Click;
             // 
             // btnDivision
             // 
@@ -174,6 +179,7 @@
             btnDivision.TabIndex = 7;
             btnDivision.Text = "÷";
             btnDivision.UseVisualStyleBackColor = true;
+            btnDivision.Click += btnOperadores_Click;
             // 
             // btn4
             // 
@@ -184,6 +190,7 @@
             btn4.TabIndex = 8;
             btn4.Text = "4";
             btn4.UseVisualStyleBackColor = true;
+            btn4.Click += BotonNumero_Click;
             // 
             // btn5
             // 
@@ -194,6 +201,7 @@
             btn5.TabIndex = 9;
             btn5.Text = "5";
             btn5.UseVisualStyleBackColor = true;
+            btn5.Click += BotonNumero_Click;
             // 
             // btn6
             // 
@@ -204,6 +212,7 @@
             btn6.TabIndex = 10;
             btn6.Text = "6";
             btn6.UseVisualStyleBackColor = true;
+            btn6.Click += BotonNumero_Click;
             // 
             // btnMultiplicacion
             // 
@@ -214,6 +223,7 @@
             btnMultiplicacion.TabIndex = 11;
             btnMultiplicacion.Text = "X";
             btnMultiplicacion.UseVisualStyleBackColor = true;
+            btnMultiplicacion.Click += btnOperadores_Click;
             // 
             // btn7
             // 
@@ -224,6 +234,7 @@
             btn7.TabIndex = 12;
             btn7.Text = "7";
             btn7.UseVisualStyleBackColor = true;
+            btn7.Click += BotonNumero_Click;
             // 
             // btn8
             // 
@@ -234,6 +245,7 @@
             btn8.TabIndex = 13;
             btn8.Text = "8";
             btn8.UseVisualStyleBackColor = true;
+            btn8.Click += BotonNumero_Click;
             // 
             // btn9
             // 
@@ -244,6 +256,7 @@
             btn9.TabIndex = 14;
             btn9.Text = "9";
             btn9.UseVisualStyleBackColor = true;
+            btn9.Click += BotonNumero_Click;
             // 
             // btnResta
             // 
@@ -254,6 +267,7 @@
             btnResta.TabIndex = 15;
             btnResta.Text = "-";
             btnResta.UseVisualStyleBackColor = true;
+            btnResta.Click += btnOperadores_Click;
             // 
             // btnPunto
             // 
@@ -264,6 +278,7 @@
             btnPunto.TabIndex = 17;
             btnPunto.Text = ".";
             btnPunto.UseVisualStyleBackColor = true;
+            btnPunto.Click += btnPunto_Click;
             // 
             // btnIgual
             // 
@@ -274,6 +289,7 @@
             btnIgual.TabIndex = 18;
             btnIgual.Text = "=";
             btnIgual.UseVisualStyleBackColor = true;
+            btnIgual.Click += btnIgual_Click;
             // 
             // btnSuma
             // 
@@ -284,6 +300,7 @@
             btnSuma.TabIndex = 19;
             btnSuma.Text = "+";
             btnSuma.UseVisualStyleBackColor = true;
+            btnSuma.Click += btnOperadores_Click;
             // 
             // btn0
             // 
@@ -294,25 +311,29 @@
             btn0.TabIndex = 20;
             btn0.Text = "0";
             btn0.UseVisualStyleBackColor = true;
+            btn0.Click += BotonNumero_Click;
             // 
             // panel1
             // 
-            panel1.Controls.Add(txtResultado);
+            panel1.Controls.Add(txtPantalla);
             panel1.Location = new Point(15, 40);
             panel1.Name = "panel1";
             panel1.Size = new Size(364, 51);
             panel1.TabIndex = 2;
             // 
-            // txtResultado
+            // txtPantalla
             // 
-            txtResultado.Dock = DockStyle.Fill;
-            txtResultado.Font = new Font("Segoe UI", 24F);
-            txtResultado.Location = new Point(0, 0);
-            txtResultado.Name = "txtResultado";
-            txtResultado.ReadOnly = true;
-            txtResultado.Size = new Size(364, 50);
-            txtResultado.TabIndex = 0;
-            txtResultado.TextChanged += textBox1_TextChanged_1;
+            txtPantalla.Dock = DockStyle.Fill;
+            txtPantalla.Font = new Font("Segoe UI", 24F);
+            txtPantalla.Location = new Point(0, 0);
+            txtPantalla.Name = "txtPantalla";
+            txtPantalla.ReadOnly = true;
+            txtPantalla.Size = new Size(364, 50);
+            txtPantalla.TabIndex = 0;
+            txtPantalla.TabStop = false;
+            txtPantalla.Text = "0";
+            txtPantalla.TextAlign = HorizontalAlignment.Right;
+            txtPantalla.TextChanged += textBox1_TextChanged_1;
             // 
             // Form1
             // 
@@ -333,7 +354,7 @@
         #endregion
         private TableLayoutPanel tableLayoutPanel1;
         private Button btnClear;
-        private Button btnDelete;
+        private Button btnBorrar;
         private Button btnPotencia;
         private Button btnRaiz;
         private Button btn1;
@@ -353,6 +374,6 @@
         private Button btnSuma;
         private Button btn0;
         private Panel panel1;
-        private TextBox txtResultado;
+        private TextBox txtPantalla;
     }
 }
