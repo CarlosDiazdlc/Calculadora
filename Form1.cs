@@ -10,19 +10,7 @@ namespace Calculadora
         private string operadorActual = "";
         private bool reiniciarPantalla = false;
 
-        public Form1()
-        {
-            InitializeComponent();
-        }
-        //a paritir de aquí se puede notar que tuve unos problemas para seleccionar el evento click de los botones 
         private void Form1_Load(object sender, EventArgs e)
-        {
-
-        }
-
-
-
-        private void textBox1_TextChanged(object sender, EventArgs e)
         {
 
         }
@@ -33,16 +21,6 @@ namespace Calculadora
         }
 
         private void tableLayoutPanel1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btn1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btn0_Click(object sender, EventArgs e)
         {
 
         }
@@ -97,7 +75,6 @@ namespace Calculadora
         private void btnIgual_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(operadorActual)) return;
-
             if (!double.TryParse(txtPantalla.Text, out double segundoNumero)) return;
 
             double resultado = 0;
@@ -110,11 +87,9 @@ namespace Calculadora
                 case "-":
                     resultado = primerNumero - segundoNumero;
                     break;
-                case "*":
-                case "×":
+                case "X":
                     resultado = primerNumero * segundoNumero;
                     break;
-                case "/":
                 case "÷":
                     if (segundoNumero == 0)
                     {
@@ -124,6 +99,9 @@ namespace Calculadora
                         return;
                     }
                     resultado = primerNumero / segundoNumero;
+                    break;
+                case "^":
+                    resultado = Math.Pow(primerNumero, segundoNumero);
                     break;
             }
 
@@ -146,6 +124,32 @@ namespace Calculadora
 
             txtPantalla.Text = Math.Sqrt(numeroValido).ToString();
             reiniciarPantalla = true;
+        }
+
+        private void btnBorrar_Click(object sender, EventArgs e)
+        {
+            if (reiniciarPantalla || txtPantalla.Text == "Error") return;
+
+            if (txtPantalla.Text.Length > 1)
+            {
+                txtPantalla.Text = txtPantalla.Text.Substring(0, txtPantalla.Text.Length - 1);
+                if (txtPantalla.Text == "-")
+                {
+                    txtPantalla.Text = "0";
+                }
+            }
+            else
+            {
+                txtPantalla.Text = "0";
+            }
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            txtPantalla.Text = "0";
+            primerNumero = 0;
+            operadorActual = "";
+            reiniciarPantalla = false;
         }
     }
 }

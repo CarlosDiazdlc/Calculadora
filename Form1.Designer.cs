@@ -104,6 +104,7 @@
             btnClear.TabIndex = 0;
             btnClear.Text = "C";
             btnClear.UseVisualStyleBackColor = true;
+            btnClear.Click += btnClear_Click;
             // 
             // btnBorrar
             // 
@@ -114,6 +115,7 @@
             btnBorrar.TabIndex = 1;
             btnBorrar.Text = "DE";
             btnBorrar.UseVisualStyleBackColor = true;
+            btnBorrar.Click += btnBorrar_Click;
             // 
             // btnPotencia
             // 
